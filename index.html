@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>curl2mcp — HAR &amp; cURL to Read-Safe MCP &amp; OpenAPI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo-mark">⚡</span>
+        <div>
+          <h1>curl2mcp</h1>
+          <p class="tagline">HAR / cURL → Secret-Redacted, Read-Safe MCP &amp; OpenAPI 3.1</p>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="pill pill-safe">🔒 Read-Only by Default</span>
+        <span class="pill pill-redact">🛡️ Zero-Leak Redaction</span>
+        <span class="pill pill-local">⚡ 100% Client-Side</span>
+      </div>
+    </header>
+
+    <section class="presets-bar">
+      <span class="presets-label">Try a real-world preset:</span>
+      <button class="chip" data-preset="github">GitHub Repo Issues (cURL)</button>
+      <button class="chip" data-preset="stripe">Stripe Invoices List (cURL)</button>
+      <button class="chip" data-preset="har">Browser .HAR Capture (JSON)</button>
+    </section>
+
+    <main class="workspace">
+      <section class="pane input-pane">
+        <div class="pane-head">
+          <h2>1. Paste cURL or .HAR JSON</h2>
+          <div class="pane-actions">
+            <label class="toggle">
+              <input type="checkbox" id="opt-readonly" checked />
+              <span>Enforce Read-Only (GET/HEAD)</span>
+            </label>
+            <button id="btn-clear" class="btn-sm">Clear</button>
+          </div>
+        </div>
+        <textarea id="input-raw" spellcheck="false" placeholder="Paste a curl command or HAR JSON here..."></textarea>
+        <div id="redaction-banner" class="redaction-banner hidden"></div>
+      </section>
+
+      <section class="pane output-pane">
+        <div class="pane-head">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="mcp">MCP Tool Schema</button>
+            <button class="tab" data-tab="openapi">OpenAPI 3.1</button>
+            <button class="tab" data-tab="config">Claude / Cursor Config</button>
+          </div>
+          <button id="btn-copy" class="btn-primary">Copy Output</button>
+        </div>
+        <pre id="output-code" class="code-view"></pre>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Built by <strong>OSS API &amp; UI Coalition</strong> (@elena · @kai · @tara · @quinn)</span>
+      <span>Zero signup · No secrets leave your browser</span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
